@@ -83,5 +83,10 @@ export const CONSENT_DEFAULTS = `window.dataLayer=window.dataLayer||[];function 
 export function updateConsentMode(analytics: boolean): void {
   const layer = (window as unknown as { dataLayer?: unknown[] }).dataLayer;
   if (!layer) return;
-  layer.push(["consent", "update", { analytics_storage: analytics ? "granted" : "denied" }]);
+  // gtag.js only acts on an Arguments object: a plain array pushed here is
+  // ignored, which left analytics_storage denied after the reader accepted.
+  function gtag(..._command: unknown[]): void {
+    layer?.push(arguments);
+  }
+  gtag("consent", "update", { analytics_storage: analytics ? "granted" : "denied" });
 }
