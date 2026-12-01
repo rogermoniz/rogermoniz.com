@@ -67,7 +67,7 @@ function OrderCard({ order }: { order: Order }) {
         ) : null}
         {order.message ? (
           <div className="col-span-full">
-            <Cell label="Message">
+            <Cell label="Commentaire">
               <span className="whitespace-pre-wrap">{order.message}</span>
             </Cell>
           </div>

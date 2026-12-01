@@ -93,6 +93,22 @@ const CTA = (omit: readonly string[] = []): Section => ({
   ],
 });
 
+/**
+ * The text and photos presenting a page. Prestations and the gift card share
+ * it, so both are written the same way: paragraphs as plain text, photos from
+ * the library. Without any photo the text is centred on its own.
+ */
+const VISION = (label: string): Section => ({
+  key: "vision",
+  label,
+  hint: "Le texte de présentation et ses images. Sans image, le texte s'affiche seul, centré.",
+  panels: [
+    { form: "single", table: "vision_blocks", title: "Réglages" },
+    { form: "rows", table: "vision_paragraphs", title: "Paragraphes", noun: "paragraphe" },
+    { form: "rows", table: "vision_images", title: "Images", noun: "image" },
+  ],
+});
+
 const FAQ = (): Section => ({
   key: "faq",
   label: "Questions fréquentes",
@@ -133,16 +149,7 @@ const HOME: Blueprint = {
 const PRESTATION: Blueprint = {
   sections: [
     HERO,
-    {
-      key: "vision",
-      label: "La vision",
-      hint: "Le texte de présentation et ses images.",
-      panels: [
-        { form: "single", table: "vision_blocks", title: "Réglages" },
-        { form: "rows", table: "vision_paragraphs", title: "Paragraphes", noun: "paragraphe" },
-        { form: "rows", table: "vision_images", title: "Images", noun: "image" },
-      ],
-    },
+    VISION("La vision"),
     {
       key: "process",
       label: "Le déroulé",
@@ -319,11 +326,7 @@ const ABOUT: Blueprint = {
 const GIFT: Blueprint = {
   sections: [
     HERO,
-    {
-      key: "intro",
-      label: "Introduction",
-      panels: [heading("intro"), { form: "single", table: "gift_intro", title: "Chapeau" }],
-    },
+    VISION("Introduction"),
     {
       key: "builder",
       label: "Le configurateur",

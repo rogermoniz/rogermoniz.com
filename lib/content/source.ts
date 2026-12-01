@@ -14,6 +14,7 @@ import type {
   MarqueeColumn,
   PrestationPage,
   Span,
+  VisionBlock,
 } from "./types";
 
 /* ==========================================================================
@@ -45,7 +46,7 @@ async function table(name: string, order = "position"): Promise<Row[]> {
 /** Tables keyed by something other than a numeric id. */
 const NO_ID = new Set([
   "pages", "about_close", "about_hero", "about_story", "article_hero",
-  "blog_cover", "contact_form", "cta_blocks", "event_featured", "gift_form", "gift_intro",
+  "blog_cover", "contact_form", "cta_blocks", "event_featured", "gift_form",
   "hero_marquee", "home_welcome", "pricing_blocks", "section_headings", "vision_blocks",
 ]);
 
@@ -95,7 +96,7 @@ async function fetchAll() {
     "blog_cover", "blog_filters", "article_cards",
     "event_featured", "event_featured_paragraphs", "event_featured_stats",
     "about_story", "about_story_paragraphs", "about_figures", "about_strip", "about_close",
-    "gift_intro", "gift_steps", "gift_packages", "gift_deliveries", "gift_form",
+    "gift_steps", "gift_packages", "gift_deliveries", "gift_form",
   ];
 
   // Derived from the live schema: tables without a `position` column sort by
@@ -112,7 +113,6 @@ async function fetchAll() {
     cta_blocks: "page_slug",
     event_featured: "page_slug",
     gift_form: "page_slug",
-    gift_intro: "page_slug",
     hero_marquee: "page_slug",
     home_welcome: "page_slug",
     pages: "sort_order",
@@ -349,10 +349,24 @@ function bookingHref(href: string): string {
   return href.startsWith("/reserver/") && !paymentsOpen() ? CONTACT_PATH : href;
 }
 
+/**
+ * Text and photos presenting a page, edited the same way wherever they appear:
+ * the prestations and the gift card page share one section and one form.
+ */
+function visionFor(d: Record<string, Row[]>, slug: string): VisionBlock {
+  const block = one(d.vision_blocks ?? [], slug);
+  return {
+    kind: block?.kind === "stacked" ? "stacked" : "split",
+    eyebrow: str(block?.eyebrow),
+    heading: str(block?.heading),
+    paragraphs: bySlug(d.vision_paragraphs ?? [], slug).map((r) => str(r.body)),
+    images: bySlug(d.vision_images ?? [], slug).map((r) => image(r.path, r.alt)),
+  };
+}
+
 export async function getPrestation(slug: string): Promise<PrestationPage> {
   const d = await db();
   const meta = await getPageMeta(slug);
-  const vision = one(d.vision_blocks ?? [], slug);
   const pricing = one(d.pricing_blocks ?? [], slug);
   const ctaBlock = one(d.cta_blocks ?? [], slug);
   const notes = bySlug(d.pricing_notes ?? [], slug);
@@ -389,13 +403,7 @@ export async function getPrestation(slug: string): Promise<PrestationPage> {
     slug,
     metaTitle: meta.metaTitle,
     hero: heroFor(d, slug),
-    vision: {
-      kind: vision?.kind === "stacked" ? "stacked" : "split",
-      eyebrow: str(vision?.eyebrow),
-      heading: str(vision?.heading),
-      paragraphs: bySlug(d.vision_paragraphs ?? [], slug).map((r) => str(r.body)),
-      images: bySlug(d.vision_images ?? [], slug).map((r) => image(r.path, r.alt)),
-    },
+    vision: visionFor(d, slug),
     process: {
       ...headingFor(d, slug, "process"),
       steps: bySlug(d.process_steps ?? [], slug).map((r) => ({
@@ -745,12 +753,11 @@ export async function getAboutPage() {
 export async function getGiftPage() {
   const d = await db();
   const slug = "carte-cadeau";
-  const intro = one(d.gift_intro ?? [], slug);
   const form = one(d.gift_form ?? [], slug);
   return {
     ...(await getPageMeta(slug)),
     hero: heroFor(d, slug),
-    intro: { ...headingFor(d, slug, "intro"), lead: (intro?.lead ?? []) as Span[] },
+    vision: visionFor(d, slug),
     steps: (d.gift_steps ?? []).map((r) => str(r.label)),
     packages: (d.gift_packages ?? []).map((r) => ({
       value: str(r.value),

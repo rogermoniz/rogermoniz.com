@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
 import { canonicalPath } from "@/lib/canonical";
-import { Reveal } from "@/components/effects/Reveal";
-import { RichText } from "@/components/primitives/RichText";
-import {
-  Container,
-  Eyebrow,
-  HeadingSub,
-  SectionHeading2,
-} from "@/components/primitives/Typography";
+import { Container } from "@/components/primitives/Typography";
 import { FaqSection } from "@/components/sections/FaqSection";
 import { GiftBuilder } from "@/components/sections/GiftBuilder";
 import { HeroMarquee } from "@/components/sections/HeroMarquee";
+import { VisionSection } from "@/components/sections/prestation/VisionSection";
 import { getGiftPage } from "@/lib/content/source";
 import { paymentsOpen } from "@/lib/orders/launch";
-
 
 export async function generateMetadata(): Promise<Metadata> {
   const { metaTitle } = await getGiftPage();
@@ -30,21 +23,7 @@ export default async function CarteCadeauRoute() {
     <>
       <HeroMarquee hero={data.hero} />
 
-      <Container as="section" className="bg-surface pt-[var(--band)] text-center">
-        <Eyebrow>{data.intro.eyebrow}</Eyebrow>
-        <Reveal variant="text">
-          <SectionHeading2 className="mb-7">
-            {data.intro.title}
-            <HeadingSub>{data.intro.subtitle}</HeadingSub>
-          </SectionHeading2>
-        </Reveal>
-        <Reveal
-          as="p"
-          className="mx-auto max-w-[62ch] text-[clamp(1.1rem,1.7vw,1.4rem)] leading-[1.75] text-muted"
-        >
-          <RichText spans={data.intro.lead} />
-        </Reveal>
-      </Container>
+      <VisionSection vision={data.vision} />
 
       <Container
         as="section"

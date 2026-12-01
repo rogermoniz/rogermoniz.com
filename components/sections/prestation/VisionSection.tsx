@@ -8,14 +8,40 @@ import {
 import { cloudinary } from "@/lib/cloudinary";
 import type { VisionBlock } from "@/lib/content/types";
 
-const prose =
-  "mb-8 max-w-[45ch] text-[clamp(1.125rem,1.5vw,1.5rem)] leading-relaxed text-muted";
+const prose = "mb-8 text-[clamp(1.125rem,1.5vw,1.5rem)] leading-relaxed text-muted";
+const beside = `${prose} max-w-[45ch]`;
 
 /**
  * Two layouts from one component: prose beside a 2x2 photo grid, or a full
- * width column with the photos stacked between heading and text.
+ * width column with the photos stacked between heading and text. With no
+ * photo yet, the text stands alone in a centred column, so a page never shows
+ * an empty grid while its author is still choosing pictures.
  */
 export function VisionSection({ vision }: { vision: VisionBlock }) {
+  if (vision.images.length === 0) {
+    return (
+      <Container
+        as="section"
+        id="vision"
+        className="relative z-10 bg-surface py-[var(--band)] text-center"
+      >
+        <Reveal>
+          <Eyebrow>{vision.eyebrow}</Eyebrow>
+        </Reveal>
+        <Reveal variant="text">
+          <SectionHeading2 className="mx-auto mb-8 max-w-[22ch]">{vision.heading}</SectionHeading2>
+        </Reveal>
+        <Reveal>
+          {vision.paragraphs.map((paragraph, index) => (
+            <p key={index} className={`${prose} mx-auto max-w-[62ch]`}>
+              {paragraph}
+            </p>
+          ))}
+        </Reveal>
+      </Container>
+    );
+  }
+
   if (vision.kind === "stacked") {
     return (
       <Container
@@ -50,7 +76,7 @@ export function VisionSection({ vision }: { vision: VisionBlock }) {
 
         <Reveal className="mt-10">
           {vision.paragraphs.map((paragraph, index) => (
-            <p key={index} className={prose}>
+            <p key={index} className={beside}>
               {paragraph}
             </p>
           ))}
@@ -72,7 +98,7 @@ export function VisionSection({ vision }: { vision: VisionBlock }) {
         <Reveal className="flex flex-col">
           <SectionHeading2 className="mb-8">{vision.heading}</SectionHeading2>
           {vision.paragraphs.map((paragraph, index) => (
-            <p key={index} className={prose}>
+            <p key={index} className={beside}>
               {paragraph}
             </p>
           ))}

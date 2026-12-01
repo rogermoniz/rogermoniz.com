@@ -173,15 +173,11 @@ export function GiftBuilder({
               <TextInput id="city" name="city" placeholder="Nice" required />
             </Field>
           </FormRow>
-          <Field
-            label="Message personnel (rajouté sur la carte cadeau digitale ou imprimée)"
-            htmlFor="giftMessage"
-          >
+          <Field label="Commentaire (facultatif)" htmlFor="giftComment">
             <TextArea
-              id="giftMessage"
+              id="giftComment"
               name="message"
-              placeholder="Quelques mots à joindre à votre cadeau..."
-              required
+              placeholder="Une précision sur votre commande, une date à respecter…"
             />
           </Field>
         </fieldset>

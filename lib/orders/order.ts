@@ -96,11 +96,12 @@ export function readGiftInput(form: FormData): Reading<GiftInput> {
     city: text(form, "city"),
     message: text(form, "message"),
   };
-  if (Object.values(input).some((v) => v === "")) return { ok: false, message: MISSING };
+  const { message: comment, ...required } = input;
+  if (Object.values(required).some((v) => v === "")) return { ok: false, message: MISSING };
   if (!EMAIL.test(input.email)) return { ok: false, message: "L’adresse email ne semble pas valide." };
   if (!POSTAL.test(input.postal)) return { ok: false, message: "Le code postal doit comporter cinq chiffres." };
-  if (input.message.length > LIMITS.message) {
-    return { ok: false, message: `Le message personnel est limité à ${LIMITS.message} caractères.` };
+  if (comment.length > LIMITS.message) {
+    return { ok: false, message: `Le commentaire est limité à ${LIMITS.message} caractères.` };
   }
   if (tooLong([input.sender, input.recipient, input.email, input.address, input.city])) {
     return { ok: false, message: TOO_LONG };

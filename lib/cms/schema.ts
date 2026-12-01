@@ -561,16 +561,7 @@ export const TABLES: TableSpec[] = [
       { name: "card_caption", kind: "text", required: true, readOnly: false },
     ],
   },
-  {
-    name: "gift_intro",
-    label: "Carte cadeau : introduction",
-    group: "Carte cadeau",
-    primaryKey: "page_slug",
-    fields: [
-      { name: "page_slug", kind: "text", required: true, readOnly: false },
-      { name: "lead", kind: "json", required: true, readOnly: false },
-    ],
-  },
+
   {
     name: "gift_packages",
     label: "Carte cadeau : formules",
