@@ -104,7 +104,7 @@ export function SiteHeader({
                     type="button"
                     aria-haspopup="true"
                     onMouseEnter={moveSpotlight}
-                    className="relative z-2 flex items-center justify-center gap-1.5 rounded-[30px] px-5 py-2.5 text-[0.8rem] leading-none font-medium text-menu-muted transition-colors duration-300 hover:text-menu-ink"
+                    className="relative z-2 flex items-center justify-center gap-1.5 rounded-[30px] px-5 py-2.5 text-[0.8rem] leading-none font-medium whitespace-nowrap text-menu-muted transition-colors duration-300 hover:text-menu-ink"
                   >
                     {item.label}
                     <ChevronDownIcon className="size-[0.6rem] opacity-50 transition-transform duration-300 ease-snappy group-hover:rotate-180 group-hover:opacity-100" />
@@ -130,7 +130,7 @@ export function SiteHeader({
                   <Link
                     href={item.href}
                     onMouseEnter={moveSpotlight}
-                    className="relative z-2 flex items-center justify-center rounded-[30px] px-5 py-2.5 text-[0.8rem] leading-none font-medium text-menu-muted transition-colors duration-300 hover:text-menu-ink"
+                    className="relative z-2 flex items-center justify-center rounded-[30px] px-5 py-2.5 text-[0.8rem] leading-none font-medium whitespace-nowrap text-menu-muted transition-colors duration-300 hover:text-menu-ink"
                   >
                     {item.label}
                   </Link>
